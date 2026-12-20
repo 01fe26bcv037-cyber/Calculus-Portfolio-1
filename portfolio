@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saksham | Introduction to Calculus Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Saksham, a first-semester civil engineering student. Covers a self introduction, an introduction to calculus, and chapter-wise course outcomes with worked examples and a live animation for each chapter. Styled as a futuristic tech HUD: falling math symbols, glowing traces, corner brackets, a typing terminal and glitch headline in obsidian, charcoal, champagne and antique brass.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ee;--panel:#fffdf8;--ink:#1f1f21;--soft:#6f665a;--line:rgba(31,31,33,.16);--grid:rgba(31,31,33,.05);--survey:#8a6d2f;--trace:#2c4a3b;--glow:transparent;
+  --head:"Chakra Petch",system-ui,sans-serif;--body:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--code:var(--body);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0b;--panel:#141416;--ink:#f3eee2;--soft:#a69d8e;--line:rgba(200,168,98,.26);--grid:rgba(200,168,98,.06);--survey:#c8a862;--trace:#ebdcb4;--glow:rgba(235,220,180,.55);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a0b;--panel:#141416;--ink:#f3eee2;--soft:#a69d8e;--line:rgba(200,168,98,.26);--grid:rgba(200,168,98,.06);--survey:#c8a862;--trace:#ebdcb4;--glow:rgba(235,220,180,.55);color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.75 var(--body);counter-reset:s;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.3;pointer-events:none}
+::selection{background:#6b1f2a;color:#f3eee2}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--survey);outline-offset:3px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:10px 22px;overflow-x:auto}
+nav b{font:700 20px var(--head);letter-spacing:.14em;margin-right:auto;white-space:nowrap}
+nav b i{font-style:normal;color:var(--survey)}
+nav a{font:500 11px var(--body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--soft);padding:6px 11px;white-space:nowrap;border:1px solid transparent}
+nav a:hover{color:var(--trace);border-color:var(--line);text-shadow:0 0 10px var(--glow)}
+nav button{font:500 11px var(--body);letter-spacing:.14em;text-transform:uppercase;background:none;color:var(--survey);border:1px solid var(--survey);padding:6px 14px;cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+nav button:hover{background:var(--survey);color:var(--bg)}
+main{max-width:1080px;margin:0 auto;padding:0 22px}
+.hero{padding:64px 0 56px;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.boot{font:500 12px/1.6 var(--body);color:var(--survey);letter-spacing:.06em;margin:0 0 16px;min-height:20px}
+.boot::after{content:"\2588";animation:bl 1s steps(2) infinite;margin-left:3px}
+@keyframes bl{50%{opacity:0}}
+.hero h1{font:700 clamp(34px,5vw,62px)/1.02 var(--head);margin:0;text-transform:uppercase;letter-spacing:.01em;text-shadow:0 0 22px var(--glow);animation:gl 7s infinite}
+.hero h1 em{color:var(--survey);font-style:normal}
+@keyframes gl{0%,93%,100%{text-shadow:0 0 22px var(--glow);transform:none}94%{text-shadow:3px 0 var(--survey),-3px 0 var(--trace);transform:translateX(2px)}96%{text-shadow:-3px 0 var(--survey),3px 0 var(--trace);transform:translateX(-2px)}98%{text-shadow:0 0 22px var(--glow);transform:none}}
+.hero .sub{font:500 11.5px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--trace);margin:24px 0 0}
+.hero .sub::before{content:"//";color:var(--survey);margin-right:10px}
+.hero p{max-width:38ch;color:var(--soft);margin:12px 0 0}
+.plot,.sheet{position:relative;border:1px solid var(--line);background-color:var(--panel)}
+.plot{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;box-shadow:0 0 36px -14px var(--glow)}
+.plot::before,.plot::after,.sheet::before,.sheet::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--survey);pointer-events:none;z-index:2}
+.plot::before,.sheet::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.plot::after,.sheet::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+canvas{display:block;width:100%;height:300px}
+.plot figcaption{font:500 11px var(--body);letter-spacing:.08em;padding:9px 14px;border-top:1px solid var(--line);color:var(--trace);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;text-transform:uppercase}
+section{margin:0 0 76px}
+.sheet{box-shadow:0 0 40px -22px var(--glow)}
+.titleblock{display:grid;grid-template-columns:1fr auto;align-items:end;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--grid),transparent 70%)}
+.titleblock h2{font:700 clamp(30px,5vw,50px)/1 var(--head);margin:0;padding:26px 26px 18px;text-transform:uppercase;letter-spacing:.02em}
+.titleblock h2::before{counter-increment:s;content:"SYS/0" counter(s);display:block;font:500 11px var(--body);letter-spacing:.24em;color:var(--survey);margin-bottom:10px}
+.tb{padding:0 26px 20px;font:500 10.5px/1.8 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);text-align:right}
+.tb::before{content:"\25CF  LIVE";display:block;color:var(--trace);animation:pu 1.6s ease-in-out infinite}
+@keyframes pu{50%{opacity:.35}}
+.tb span{color:var(--ink)}
+.body{padding:26px}
+.body p{margin:0 0 14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.cell{border:1px solid var(--line);padding:14px 16px}
+.cell h3{font:600 20px/1.1 var(--head);margin:0 0 6px;color:var(--survey);text-transform:uppercase;letter-spacing:.05em}
+.cell p{margin:0 0 8px}
+.todo{border:1px dashed var(--survey);padding:2px 8px;color:var(--soft);font-style:italic}
+.fact{font:13px/1.65 var(--code);background:var(--bg);border-left:2px solid var(--survey);padding:9px 14px;margin:10px 0;overflow-x:auto;color:var(--trace)}
+.ch{border-top:1px solid var(--line)}
+.ch:first-of-type{border-top:0}
+.ch>button{width:100%;text-align:left;background:none;color:var(--ink);border:0;padding:18px 2px;font:600 clamp(18px,2.6vw,25px)/1.2 var(--head);letter-spacing:.03em;text-transform:uppercase;cursor:pointer;display:flex;justify-content:space-between;gap:14px}
+.ch>button:hover{color:var(--trace);text-shadow:0 0 12px var(--glow)}
+.ch>button::after{content:"+";color:var(--survey);font:400 28px/.9 var(--body)}
+.ch>button[aria-expanded=true]::after{content:"\2212"}
+.ch .in{padding:0 2px 24px}
+.ch .in[hidden]{display:none}
+.concept{margin:0 0 20px}
+.concept h4{margin:0 0 2px;font:600 18px var(--head);color:var(--survey);letter-spacing:.04em}
+.concept h4::before{content:"> ";color:var(--trace)}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;font:500 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:34px}.titleblock{grid-template-columns:1fr}.tb{text-align:left;padding:0 26px 18px}body{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero h1,.tb::before,.boot::after{animation:none}#rain{display:none}}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<nav aria-label="Sections">
+  <b>SAKSHAM<i>//CALC</i></b>
+  <a href="#about">About me</a><a href="#calculus">Calculus</a><a href="#outcomes">Course outcomes</a>
+  <button id="theme" type="button" aria-label="Switch between obsidian and alabaster themes">Theme</button>
+</nav>
+<main>
+<header class="hero">
+  <div>
+    <div class="boot" aria-hidden="true"><span id="bt"></span></div>
+    <h1>Introduction<br>to <em>Calculus</em></h1>
+    <div class="sub">Saksham, B.E. Civil Engineering</div>
+    <p>My first-semester calculus notes, a live control panel for first-semester calculus, with every chapter animated.</p>
+  </div>
+  <figure class="plot" style="margin:0">
+    <canvas id="cv" role="img" aria-label="Animated graph of sine with a moving tangent line and shaded area under the curve"></canvas>
+    <figcaption><span>f(x) = sin x</span><span id="rd">slope f&prime;(x) = 1.00</span><span id="ar">area &int; = 0.00</span></figcaption>
+  </figure>
+</header>
+
+<section id="about"><div class="sheet">
+  <div class="titleblock"><h2>About me</h2><div class="tb">Sheet: <span>Self introduction</span><br>Drawn by: <span>Saksham</span></div></div>
+  <div class="body">
+    <p>I’m Saksham, a first-semester Civil Engineering student at KLE Technological University (BVB campus), Hubballi, Karnataka.</p>
+  </div>
+</div></section>
+
+<section id="calculus"><div class="sheet">
+  <div class="titleblock"><h2>Introduction to Calculus</h2><div class="tb">Sheet: <span>Foundations</span><br>Scale: <span>1 idea : 1 example</span></div></div>
+  <div class="body">
+    <p>Calculus is the mathematics of change and accumulation. It answers two questions: how fast is something changing right now, and how much has built up in total.</p>
+    <div class="cols">
+      <div class="cell"><h3>Differential calculus</h3><p>Measures the rate of change at a single instant, which is the slope of a curve at a point.</p><div class="fact">d/dx (x²) = 2x</div></div>
+      <div class="cell"><h3>Integral calculus</h3><p>Adds up tiny pieces to find totals such as area, volume and work.</p><div class="fact">∫₀³ x dx = 9/2</div></div>
+      <div class="cell"><h3>The link between them</h3><p>The Fundamental Theorem of Calculus shows that differentiation and integration undo each other.</p><div class="fact">d/dx ∫ f(t) dt = f(x)</div></div>
+      <div class="cell"><h3>Why civil engineers use it</h3><p>Beam bending, the flow of water in a channel and the load on a slab all come from rates of change and totals. A beam’s bending moment is found by integrating the load, and the maximum is found by setting a derivative to zero.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="outcomes"><div class="sheet">
+  <div class="titleblock"><h2>Course outcomes</h2><div class="tb">Sheet: <span>Chapter-wise concepts</span><br>Course: <span>25EMAB101 · Introduction to Calculus</span></div></div>
+  <div class="body" id="chapters"></div>
+</div></section>
+
+</main>
+<footer>Saksham · B.E. Civil Engineering · KLE Technological University, Hubballi</footer>
+
+<script>
+// ---- Content you can edit later ----
+var CHAPTERS=[
+ {t:"Functions and Graphs · Unit I · 7 hrs",c:[
+  ["Four ways to represent a function","A function can be shown in words, as a table of values, as a graph, or as a formula. All four describe the same input-output rule.","Area of a circle: formula A = πr²; table r = 1, 2, 3 gives A ≈ 3.14, 12.57, 28.27."],
+  ["Domain and range","The domain is the set of allowed inputs. The range is the set of outputs the function produces.","f(x) = √(x − 1): domain x ≥ 1, range y ≥ 0."],
+  ["Linear, polynomial and transcendental functions","Linear functions give straight lines, polynomials add powers of x, and transcendental functions are trigonometric, exponential or logarithmic.","Linear: 2x + 3. Polynomial: x³ − 2x + 1. Transcendental: sin x, eˣ, ln x."],
+  ["Inverse of a function","The inverse f⁻¹ undoes f. It exists only when f is one-to-one.","f(x) = 2x + 3 gives f⁻¹(x) = (x − 3)/2."],
+  ["Transformations","Shifting, stretching and reflecting a known graph gives new functions without starting over.","y = (x − 2)² + 1 is y = x² moved 2 right and 1 up."],
+  ["Composition of functions","Composition feeds the output of one function into another: (f∘g)(x) = f(g(x)).","f(x) = x², g(x) = x + 1 gives (f∘g)(x) = (x + 1)²."],
+  ["Even and odd symmetry","An even function has f(−x) = f(x) and is symmetric about the y-axis. An odd function has f(−x) = −f(x) and is symmetric about the origin.","x² and cos x are even. x³ and sin x are odd."]]},
+ {t:"Limits and Derivatives · Unit I · 11 hrs",c:[
+  ["Tangent and velocity problems","Both the slope of a tangent and an instantaneous velocity come from the limit of an average rate as the interval shrinks.","s = t²: average velocity from t = 1 to 1 + h is 2 + h, which tends to 2 as h → 0."],
+  ["Limit and continuity","A limit is the value a function approaches near a point. A function is continuous where its limit equals its value.","lim x→2 (x² − 4)/(x − 2) = lim (x + 2) = 4."],
+  ["Laws of limits","Limits of sums, products and quotients can be found from the limits of the parts, so hard limits are broken into easy ones.","lim x→2 (x² + 3x) = 4 + 6 = 10."],
+  ["Infinite limits","When a function grows without bound near a point, its limit is infinite and the graph has a vertical asymptote there.","lim x→0⁺ 1/x = ∞."],
+  ["Limits at infinity and asymptotes","The limit as x → ±∞ gives horizontal asymptotes. Infinite limits at a finite x give vertical asymptotes.","f(x) = (2x + 1)/(x − 3) has horizontal asymptote y = 2 and vertical asymptote x = 3."],
+  ["Derivatives and rates of change","The derivative f′(a) = lim h→0 [f(a + h) − f(a)]/h is the instantaneous rate of change of f at a.","s = t²: velocity at t = 3 is 2(3) = 6."],
+  ["Derivative as a function","Doing this at every point gives a new function f′(x) that tells the slope everywhere.","f(x) = x² gives f′(x) = 2x."],
+  ["Product and quotient rules","(uv)′ = u′v + uv′ and (u/v)′ = (u′v − uv′)/v².","d/dx (x² sin x) = 2x sin x + x² cos x. d/dx [x/(x + 1)] = 1/(x + 1)²."],
+  ["Chain rule","For a function of a function, differentiate the outer part and multiply by the derivative of the inner part.","d/dx (3x + 1)⁵ = 5(3x + 1)⁴ · 3 = 15(3x + 1)⁴."],
+  ["Implicit differentiation","When y is not isolated, differentiate both sides with respect to x and solve for dy/dx.","x² + y² = 25 gives 2x + 2y·y′ = 0, so dy/dx = −x/y."],
+  ["Derivatives of exponential, logarithmic and trigonometric functions","Standard results: (eˣ)′ = eˣ, (ln x)′ = 1/x, (sin x)′ = cos x, (cos x)′ = −sin x.","d/dx ln(x²) = (1/x²)(2x) = 2/x."]]},
+ {t:"Applications of Differentiation · Unit II · 9 hrs",c:[
+  ["Maximum and minimum values (local and global)","A local extreme is the highest or lowest value near a point. A global extreme is the highest or lowest value on the whole interval.","f(x) = x² − 4x + 3 on [0, 4]: global minimum −1 at x = 2, global maximum 3 at x = 0 and x = 4."],
+  ["First derivative test","If f′ changes from positive to negative at a point it is a local maximum. If it changes from negative to positive it is a local minimum.","f(x) = x³ − 3x, f′ = 3(x − 1)(x + 1): local maximum at x = −1, local minimum at x = 1."],
+  ["Second derivative test","At a critical point, f″ > 0 means a minimum and f″ < 0 means a maximum. f″ also tells where the graph curves up or down.","f(x) = x³ − 3x, f″ = 6x: f″(1) = 6 > 0 (minimum), f″(−1) = −6 < 0 (maximum)."],
+  ["Optimization problems","Write the quantity to optimize as a function of one variable, set its derivative to zero, and check the result.","Rectangle with perimeter 100 m: A = x(50 − x), A′ = 50 − 2x = 0, so x = 25 and the maximum area is 625 m²."],
+  ["Indeterminate forms and L’Hospital’s rule","For forms like 0/0 or ∞/∞, the limit of f/g equals the limit of f′/g′.","lim x→0 sin x / x = lim cos x / 1 = 1."],
+  ["Bisection method","To find a root, keep halving an interval where the function changes sign.","f(x) = x² − 2 on [1, 2]: f(1.5) = 0.25 > 0, so the root lies in [1, 1.5], closing in on √2 ≈ 1.414."],
+  ["Newton–Raphson method","Improve a guess using the tangent line: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ). It converges much faster than bisection.","f(x) = x² − 2, x₀ = 1.5: x₁ = 1.5 − 0.25/3 ≈ 1.4167."]]},
+ {t:"Integrals · Unit II · 9 hrs",c:[
+  ["Approximating areas","The area under a curve can be estimated by adding the areas of thin rectangles. More rectangles give a better estimate.","y = x² on [0, 1] with 4 right rectangles: ¼(1/16 + 4/16 + 9/16 + 16/16) = 0.469, close to the exact 1/3."],
+  ["Definite integrals","A definite integral is the limit of such sums. It gives the net area between the curve and the x-axis.","∫₀² x dx = area of a triangle with base 2 and height 2 = 2."],
+  ["Integration formulas and properties","Basic formulas reverse differentiation. Integrals also split over sums and over intervals.","∫(3x² + 2x) dx = x³ + x² + C. ∫ₐᵇ (f + g) dx = ∫ₐᵇ f dx + ∫ₐᵇ g dx."],
+  ["Fundamental theorem of calculus","Differentiation and integration are inverse processes. A definite integral equals the antiderivative at the top limit minus at the bottom limit.","∫₁³ 2x dx = [x²]₁³ = 9 − 1 = 8."],
+  ["Techniques of integration","Substitution undoes the chain rule. Integration by parts undoes the product rule: ∫u dv = uv − ∫v du.","∫2x cos(x²) dx = sin(x²) + C. ∫x eˣ dx = x eˣ − eˣ + C."],
+  ["Integrals of exponential and logarithmic functions","∫eˣ dx = eˣ + C and ∫(1/x) dx = ln|x| + C. Logarithms also arise from integrating 1/x.","∫₁ᵉ (1/x) dx = ln e − ln 1 = 1. ∫e²ˣ dx = e²ˣ/2 + C."]]},
+ {t:"Applications of Integration · Unit III · 9 hrs",c:[
+  ["Area between curves","Integrate the upper curve minus the lower curve between the points where they meet.","y = x and y = x² on [0, 1]: ∫(x − x²) dx = 1/2 − 1/3 = 1/6."],
+  ["Arc length","The length of a curve is L = ∫√(1 + (y′)²) dx.","y = x on [0, 1]: L = ∫√2 dx = √2, the diagonal of a unit square."],
+  ["Area of a surface of revolution","Spinning a curve about an axis sweeps out a surface of area S = 2π∫ y √(1 + (y′)²) dx.","y = x on [0, 1] about the x-axis: S = 2π√2 ∫x dx = π√2, the curved area of a cone."],
+  ["Volume of a solid of revolution","Stacking thin discs gives V = π∫ y² dx for rotation about the x-axis.","y = x on [0, 1]: V = π∫x² dx = π/3, the volume of a cone with radius 1 and height 1."],
+  ["Average value of a function","The average value over [a, b] is f_avg = (1/(b − a)) ∫ₐᵇ f(x) dx.","f(x) = x² on [0, 3]: (1/3)(9) = 3."],
+  ["Moments and centre of mass","The moment M = ∫xρ dx and mass m = ∫ρ dx give the centre of mass x̄ = M/m, the balance point of a body.","Rod on [0, 2] with density ρ = x: m = 2, M = 8/3, so x̄ = 4/3."]]}
+];
+// ---- Chapters ----
+var ch=document.getElementById("chapters");
+CHAPTERS.forEach(function(c,i){
+  var d=document.createElement("div");d.className="ch";
+  var b=document.createElement("button");b.type="button";b.textContent="Chapter "+(i+1)+": "+c.t;b.setAttribute("aria-expanded",i===0?"true":"false");
+  var p=document.createElement("div");p.className="in";p.hidden=i!==0;
+  c.c.forEach(function(k){
+    var e=document.createElement("div");e.className="concept";
+    var h=document.createElement("h4");h.textContent=k[0];
+    var t=document.createElement("p");t.style.margin="2px 0 6px";t.textContent=k[1];
+    var f=document.createElement("div");f.className="fact";f.textContent="Example: "+k[2];
+    e.append(h,t,f);p.appendChild(e);
+  });
+  b.onclick=function(){var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",o?"false":"true");p.hidden=o};
+  d.append(b,p);ch.appendChild(d);
+});
+// ---- Chapter animations ----
+var CAN=[];
+function fig(lab,fn){
+  var f=document.createElement("figure");f.className="plot";f.style.margin="4px 0 16px";
+  var c=document.createElement("canvas");c.style.cssText="display:block;width:100%;height:230px";
+  var cap=document.createElement("figcaption"),a=document.createElement("span"),b=document.createElement("span");
+  a.textContent=lab;cap.append(a,b);f.append(c,cap);
+  CAN.push({c:c,g:c.getContext("2d"),b:b,fn:fn});return f}
+function view(o,x0,x1,y0,y1){
+  var dpr=window.devicePixelRatio||1,W=o.c.clientWidth,H=o.c.clientHeight;
+  if(o.c.width!==Math.round(W*dpr)){o.c.width=Math.round(W*dpr);o.c.height=Math.round(H*dpr)}
+  var g=o.g;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.shadowBlur=0;
+  var C={ink:css("--ink"),line:css("--line"),soft:css("--soft"),sv:css("--survey"),tr:css("--trace")};
+  var sx=function(x){return 14+(x-x0)/(x1-x0)*(W-28)},sy=function(y){return H-14-(y-y0)/(y1-y0)*(H-28)};
+  var n=performance.now(),px=(n/18)%(W+80)-80,sw=g.createLinearGradient(px,0,px+80,0);
+  sw.addColorStop(0,"transparent");sw.addColorStop(1,C.tr);g.globalAlpha=.1;g.fillStyle=sw;g.fillRect(px,0,80,H);g.globalAlpha=1;
+  g.strokeStyle=C.line;g.lineWidth=1.5;g.beginPath();g.moveTo(0,sy(0));g.lineTo(W,sy(0));g.moveTo(sx(0),0);g.lineTo(sx(0),H);g.stroke();
+  g.beginPath();for(var i=Math.ceil(x0);i<=x1;i++){g.moveTo(sx(i),sy(0)-4);g.lineTo(sx(i),sy(0)+4)}g.stroke();
+  g.font="500 10px ui-monospace,monospace";g.fillStyle=C.soft;
+  g.fillText((Math.floor(n/500)%2?"\u25CF":"\u25CB")+" LIVE  T+"+(n/1000).toFixed(2)+"s",12,18);
+  return {g:g,W:W,H:H,sx:sx,sy:sy,C:C}}
+function curve(v,f,a,b,col,w){var g=v.g;g.shadowColor=col;g.shadowBlur=12;g.strokeStyle=col;g.lineWidth=w||3;g.beginPath();
+  for(var k=0;k<=160;k++){var x=a+(b-a)*k/160;k?g.lineTo(v.sx(x),v.sy(f(x))):g.moveTo(v.sx(x),v.sy(f(x)))}g.stroke();g.shadowBlur=0}
+function seg(v,x1,y1,x2,y2,col,w,dash){var g=v.g;g.shadowColor=col;g.shadowBlur=8;g.strokeStyle=col;g.lineWidth=w||2;g.setLineDash(dash||[]);g.beginPath();g.moveTo(v.sx(x1),v.sy(y1));g.lineTo(v.sx(x2),v.sy(y2));g.stroke();g.setLineDash([]);g.shadowBlur=0}
+function dot(v,x,y,col,r){var g=v.g;g.shadowColor=col;g.shadowBlur=14;g.fillStyle=col;g.beginPath();g.arc(v.sx(x),v.sy(y),r||5,0,7);g.fill();g.shadowBlur=0}
+function sg(n){return n<0?"+ "+(-n).toFixed(1):"− "+n.toFixed(1)}
+
+// 1. Functions: shift, stretch, move a parabola
+function a1(o,t){
+  var h=1.6*Math.sin(t/1500),k=1.5*Math.sin(t/2100),a=1+.7*Math.sin(t/2700),v=view(o,-4,4,-3,8);
+  curve(v,function(x){return x*x},-2.8,2.8,v.C.soft,2);
+  curve(v,function(x){return a*(x-h)*(x-h)+k},-4,4,v.C.tr,3.5);
+  dot(v,h,k,v.C.sv,6);
+  o.b.textContent="y = "+a.toFixed(1)+"(x "+sg(h)+")² "+(k<0?"− "+(-k).toFixed(1):"+ "+k.toFixed(1))}
+
+// 2. Derivative: secant turns into the tangent as h → 0
+function a2(o,t){
+  var f=function(x){return x*x},ph=(t%5200)/5200,h=2.3*Math.pow(Math.max(0,1-ph/.85),2)+.02,v=view(o,-.6,3.6,-1,9.5);
+  curve(v,f,-.6,3.1,v.C.tr,3.5);
+  var m=(f(1+h)-1)/h;
+  seg(v,-.5,1-1.5*2,3.5,1+2.5*2,v.C.ink,1.5,[6,5]);
+  seg(v,-.5,1-1.5*m,3.5,1+2.5*m,v.C.sv,2.5);
+  dot(v,1,1,v.C.ink,5);dot(v,1+h,f(1+h),v.C.sv,6);
+  o.b.textContent="h = "+h.toFixed(2)+" · secant slope = "+m.toFixed(2)+" → f′(1) = 2"}
+
+// 3. Newton–Raphson homing in on √2
+function a3(o,t){
+  var f=function(x){return x*x-2},X=[2.4];for(var i=0;i<4;i++)X.push(X[i]-f(X[i])/(2*X[i]));
+  var n=Math.floor(t/1700)%6,fr=Math.min(1,(t%1700)/1200),s=Math.min(n,4),v=view(o,.4,2.8,-2.6,4.2);
+  curve(v,f,.6,2.7,v.C.tr,3.5);
+  for(var k=0;k<=s&&k<4;k++){
+    var p=k<s?1:fr;
+    seg(v,X[k],0,X[k],f(X[k]),v.C.line,1.5,[4,4]);
+    seg(v,X[k],f(X[k]),X[k]+(X[k+1]-X[k])*p,f(X[k])*(1-p),v.C.sv,2.5)}
+  for(var j=0;j<=s;j++)dot(v,X[j],0,v.C.ink,5);
+  o.b.textContent="x"+s+" = "+X[s].toFixed(4)+" · √2 = 1.4142"}
+
+// 4. Riemann sums: more rectangles, better area
+function a4(o,t){
+  var N=[2,4,8,16,32,64],n=N[Math.floor(t/1500)%6],v=view(o,-.05,1.1,-.12,1.15),g=v.g,S=0;
+  g.fillStyle=v.C.sv;g.strokeStyle=v.C.ink;g.lineWidth=1;
+  for(var i=1;i<=n;i++){
+    var x=i/n,y=x*x,l=v.sx((i-1)/n),w=v.sx(x)-l,h=v.sy(0)-v.sy(y);S+=y/n;
+    g.globalAlpha=.38;g.fillRect(l,v.sy(y),w,h);g.globalAlpha=1;if(n<=32)g.strokeRect(l,v.sy(y),w,h)}
+  curve(v,function(x){return x*x},0,1,v.C.tr,3.5);
+  o.b.textContent="n = "+n+" · area ≈ "+S.toFixed(4)+" → 0.3333"}
+
+// 5. Volume of revolution: stacking discs to build a cone
+function a5(o,t){
+  var N=20,ph=(t%7000)/7000,c=Math.min(N,1+Math.floor(ph/.75*N)),v=view(o,-.25,1.35,-1.25,1.25),g=v.g,sc=v.sy(0)-v.sy(1),V=0;
+  g.fillStyle=v.C.sv;g.strokeStyle=v.C.ink;g.lineWidth=1.2;
+  for(var k=1;k<=c;k++){
+    var x=(k-.5)/N;V+=Math.PI*x*x/N;
+    g.globalAlpha=.3;g.beginPath();g.ellipse(v.sx(x),v.sy(0),(v.sx(1)-v.sx(0))/N*.42,x*sc,0,0,7);g.fill();g.globalAlpha=1;g.stroke()}
+  seg(v,0,0,1,1,v.C.tr,3.5);seg(v,0,0,1,-1,v.C.tr,3.5);
+  o.b.textContent="discs = "+c+" · V ≈ "+V.toFixed(4)+" → π/3 = 1.0472"}
+
+var LABS=[["Transformations: shift and stretch",a1],["Secant line becoming the tangent",a2],["Newton–Raphson finding √2",a3],["Riemann sums closing in on the area",a4],["Solid of revolution: stacking discs",a5]];
+document.querySelectorAll(".ch .in").forEach(function(p,i){p.insertBefore(fig(LABS[i][0],LABS[i][1]),p.firstChild)});
+function refresh(t){CAN.forEach(function(o){if(o.c.offsetParent)o.fn(o,t)})}
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){
+  ch.addEventListener("click",function(){setTimeout(function(){refresh(2600)},0)});
+  addEventListener("resize",function(){refresh(2600)});refresh(2600)}
+else{(function lp(t){refresh(t);requestAnimationFrame(lp)})(0)}
+// ---- Techy extras: boot text and falling math ----
+var BT=["$ init calculus_core --unit 1,2,3","$ limits > derivatives > integrals","$ status: all systems running"];
+(function(){var el=document.getElementById("bt"),i=0,j=0;
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=BT[2];return}
+  (function step(){var s=BT[i];if(j<=s.length){el.textContent=s.slice(0,j++);setTimeout(step,40)}else{setTimeout(function(){i=(i+1)%BT.length;j=0;step()},1900)}})()})();
+(function(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var c=document.getElementById("rain"),g=c.getContext("2d"),S="∫∂∑π∞√≈ΔθλΩ0123456789+−×=",fs=16,cols=[],last=0;
+  function size(){var d=window.devicePixelRatio||1;c.width=innerWidth*d;c.height=innerHeight*d;g.setTransform(d,0,0,d,0,0);cols=[];for(var i=0;i<innerWidth/fs;i++)cols.push(Math.random()*innerHeight/fs)}
+  size();addEventListener("resize",size);
+  (function fr(t){
+    if(t-last>70){last=t;
+      g.globalCompositeOperation="destination-out";g.fillStyle="rgba(0,0,0,.13)";g.fillRect(0,0,innerWidth,innerHeight);
+      g.globalCompositeOperation="source-over";g.font=fs+"px monospace";
+      var a=css("--survey"),b=css("--trace");
+      for(var i=0;i<cols.length;i++){
+        var y=cols[i]*fs,x=i*fs;
+        g.fillStyle=Math.random()<.12?b:a;g.fillText(S.charAt(Math.floor(Math.random()*S.length)),x,y);
+        cols[i]=(y>innerHeight&&Math.random()>.975)?0:cols[i]+1}}
+    requestAnimationFrame(fr)})(0)})();
+// ---- Theme toggle ----
+document.getElementById("theme").onclick=function(){
+  var r=document.documentElement,dark=r.getAttribute("data-theme")==="dark"||(r.getAttribute("data-theme")!=="light"&&matchMedia("(prefers-color-scheme:dark)").matches);
+  r.setAttribute("data-theme",dark?"light":"dark");
+};
+// ---- Hero plot: tangent slides along sin x while area fills ----
+var cv=document.getElementById("cv"),g=cv.getContext("2d"),rd=document.getElementById("rd"),ar=document.getElementById("ar");
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function draw(t){
+  var dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+  if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr}
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.shadowBlur=0;
+  var X0=-0.2,X1=2*Math.PI+0.2,sx=function(x){return 20+(x-X0)/(X1-X0)*(W-40)},sy=function(y){return H/2-y*(H/2-34)};
+  var ink=css("--ink"),line=css("--line"),sv=css("--survey"),tr=css("--trace");
+  g.strokeStyle=line;g.lineWidth=1;g.beginPath();g.moveTo(0,sy(0));g.lineTo(W,sy(0));g.moveTo(sx(0),0);g.lineTo(sx(0),H);g.stroke();
+  var a=(t%7000)/7000*2*Math.PI;
+  g.fillStyle=sv;g.globalAlpha=.35;g.beginPath();g.moveTo(sx(0),sy(0));
+  for(var x=0;x<=a;x+=0.05)g.lineTo(sx(x),sy(Math.sin(x)));g.lineTo(sx(a),sy(0));g.closePath();g.fill();g.globalAlpha=1;
+  g.shadowColor=tr;g.shadowBlur=14;g.strokeStyle=tr;g.lineWidth=3;g.beginPath();
+  for(var x=0;x<=2*Math.PI;x+=0.03){var px=sx(x),py=sy(Math.sin(x));x===0?g.moveTo(px,py):g.lineTo(px,py)}g.stroke();
+  var m=Math.cos(a),y=Math.sin(a),dx=1.1;
+  g.strokeStyle=sv;g.lineWidth=2.5;g.beginPath();g.moveTo(sx(a-dx),sy(y-m*dx));g.lineTo(sx(a+dx),sy(y+m*dx));g.stroke();
+  g.fillStyle=ink;g.beginPath();g.arc(sx(a),sy(y),5,0,7);g.fill();
+  rd.innerHTML="slope f&prime;(x) = "+m.toFixed(2);ar.innerHTML="area &int; = "+(1-Math.cos(a)).toFixed(2);
+}
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){draw(2000);addEventListener("resize",function(){draw(2000)})}
+else{(function loop(t){draw(t);requestAnimationFrame(loop)})(0)}
+</script>
+</body>
+</html>
